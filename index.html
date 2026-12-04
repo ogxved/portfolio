@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OGxVED | Portfolio</title>
+<title>OGxVED | Community & Discord Manager Portfolio</title>
+<meta name="description" content="OGxVED builds and manages online communities: Discord and Minecraft server management, staff operations, moderation systems and custom Discord bots.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="OGxVED | Community & Discord Manager">
+<meta property="og:description" content="Discord and Minecraft server management, staff operations, moderation and bots.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc247'/%3E%3Cstop offset='.55' stop-color='%23ff7a3d'/%3E%3Cstop offset='1' stop-color='%23ff3d7f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='%231a0b04'%3EOG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -196,6 +202,27 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.cell.copy,.cell.skills{grid-column:span 6}.cell.pillar{grid-column:span 3}.cell.pillar:last-child{grid-column:span 6}}
 @media(max-width:700px){.navlinks{display:none}.sun-wrap{opacity:.5;right:-12vw}.hero{padding-top:100px}.section{padding-top:80px}.section-top{flex-direction:column;align-items:flex-start}.grid{grid-template-columns:1fr}.cell.pillar,.cell.pillar:last-child{grid-column:span 6}.contact{flex-direction:column;align-items:flex-start}.contact-actions{width:100%}.footer{flex-direction:column}.toolbar{flex-direction:column;align-items:flex-start}.search{max-width:none}}
 @media(max-width:420px){.stat{padding:20px}.nav .btn.primary{display:none}}
+.burger{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;font-size:18px;line-height:1}
+.mnav{position:fixed;top:64px;left:0;right:0;z-index:89;display:none;flex-direction:column;gap:4px;padding:12px 22px 18px;background:rgba(9,9,11,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mnav.open{display:flex}
+.mnav a{padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--muted);font-weight:500}
+.mnav a:hover{background:var(--s2);color:var(--ink)}
+.totop{position:fixed;right:20px;bottom:20px;z-index:80;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(16,16,19,.85);color:var(--ink);cursor:pointer;font-size:16px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{border-color:var(--a2)}
+@media(max-width:700px){.burger{display:block}.nav .btn.primary{display:none}}
+@media(min-width:701px){.mnav{display:none!important}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:22px;transition:border-color .25s}
+.step:hover{border-color:var(--a2)}
+.step b{font-family:var(--head);font-size:13px;letter-spacing:.1em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h4{font-family:var(--head);margin:10px 0 6px;font-size:18px;letter-spacing:-.02em;font-weight:600;text-transform:none;color:var(--ink)}
+.step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.flinks a{text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--ink)}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -214,8 +241,15 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
       <a href="#contact">Contact</a>
     </div>
     <a class="btn primary sm" href="#contact">Let's talk ↗</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
 </nav>
+<div class="mnav" id="mnav">
+  <a href="#work">Experience</a>
+  <a href="#about">What I do</a>
+  <a href="#contact">Contact</a>
+</div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
 
 <header class="hero" id="top">
   <div class="hero-glow"></div>
@@ -254,9 +288,9 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 
   <div class="stats reveal">
     <div class="stat"><b><span class="num" data-to="6">0</span><em>+</em></b><span>Years experience</span></div>
-    <div class="stat"><b><span class="num" id="statTotal" data-to="19">0</span></b><span>Communities listed</span></div>
-    <div class="stat"><b><span class="num" id="statCurrent" data-to="11">0</span></b><span>Active right now</span></div>
-    <div class="stat"><b><span class="num" id="statReach" data-to="19">0</span><em>K+</em></b><span>Combined members</span></div>
+    <div class="stat"><b><span class="num" id="statTotal" data-to="25">0</span></b><span>Communities listed</span></div>
+    <div class="stat"><b><span class="num" id="statCurrent" data-to="17">0</span></b><span>Active right now</span></div>
+    <div class="stat"><b><span class="num" id="statReach" data-to="24">0</span><em>K+</em></b><span>Combined members</span></div>
   </div>
 
   <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -283,18 +317,26 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
   <section class="section" id="about">
     <div class="section-top reveal">
       <div><div class="eyebrow">My focus</div><h2>More than just moderation.</h2></div>
+      <p class="section-desc">The systems behind a healthy community, not just someone who bans rule-breakers.</p>
     </div>
     <div class="bento">
-      <div class="cell copy reveal"><p>I focus on the systems behind a healthy community: <em>clear staff structure, dependable moderation, smooth player support, engaging events, and tools that reduce repetitive work.</em> I also develop Discord bots and custom server utilities to make day-to-day operations easier.</p></div>
+      <div class="cell copy reveal"><p>A great server isn't luck. It's <em>clear staff structure, dependable moderation, fast player support, events people look forward to, and tools that remove repetitive work.</em> I build all of it, and I write the Discord bots and utilities that keep it running.</p></div>
       <div class="cell skills reveal">
         <h4>Toolkit</h4>
         <div class="chips">
           <span>Discord Management</span><span>Minecraft Server Operations</span><span>Staff Leadership</span><span>Moderation Systems</span><span>Discord Bot Development</span><span>Tickets &amp; Support</span><span>Community Events</span><span>Automation</span>
         </div>
       </div>
-      <div class="cell pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Staff &amp; Operations</h3><p>Clear staff structure and day-to-day server management that keeps a community running smoothly.</p></div>
-      <div class="cell pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Moderation &amp; Support</h3><p>Dependable moderation, ticket systems and smooth player support.</p></div>
-      <div class="cell pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>Bots &amp; Automation</h3><p>Custom Discord bots and server utilities that reduce repetitive work.</p></div>
+      <div class="cell pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Staff &amp; Operations</h3><p>Defined roles, onboarding and day-to-day management so your team knows exactly what to do and the server never stalls.</p></div>
+      <div class="cell pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Moderation &amp; Support</h3><p>Consistent rules, ticket systems and quick player support, so members feel safe and heard.</p></div>
+      <div class="cell pillar reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><h3>Bots &amp; Automation</h3><p>Custom Discord bots and server utilities that cut repetitive work and free staff up for real community building.</p></div>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal"><b>01</b><h4>Audit</h4><p>Review channels, roles, staff and pain points.</p></div>
+      <div class="step reveal"><b>02</b><h4>Structure</h4><p>Set up roles, rules, tickets and workflows.</p></div>
+      <div class="step reveal"><b>03</b><h4>Automate</h4><p>Add bots and tools for the repetitive tasks.</p></div>
+      <div class="step reveal"><b>04</b><h4>Grow</h4><p>Run events, coach staff and keep it active.</p></div>
     </div>
   </section>
 
@@ -303,7 +345,7 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
       <div>
         <div class="eyebrow">Have a project in mind?</div>
         <h2>Let's build something great together.</h2>
-        <p>Open to community management and Discord/Minecraft projects.</p>
+        <p>Open to community management and Discord/Minecraft projects. Message me with your server and what you need, and I'll get back to you.</p>
       </div>
       <div class="contact-actions">
         <a class="btn primary" href="mailto:vediscord098@gmail.com">Email me ↗</a>
@@ -313,8 +355,8 @@ h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
   </section>
 
   <footer class="footer">
-    <span>© 2026 OGxVED</span>
-    <span>Designed to build communities that last.</span>
+    <span>© 2026 OGxVED · Designed to build communities that last.</span>
+    <nav class="flinks" aria-label="Footer"><a href="#work">Experience</a><a href="#about">What I do</a><a href="#contact">Contact</a><a href="#top">Back to top ↑</a></nav>
   </footer>
 </div>
 </main>
@@ -340,7 +382,7 @@ const projects = [
 {"name":"MaceSMP","members":"1,700+ members","status":"current","role":"Discord & Minecraft Server Manager","desc":"Lead Discord and in-game management, organize staff teams, configure server systems, and improve the overall player experience."},
 {"name":"NeonSMP","members":"2,000+ members","status":"current","role":"Server Manager","desc":"Managed staff operations, helped plan events, moderated the community, and assisted in the daily management of the server."},
 {"name":"Ends Recording","members":"370+ members","status":"current","role":"Server Manager","desc":"Managed community activities, moderation, and server organization to support a positive recording community."},
-{"name":"EldoriaSMP","members":"370+ members","status":"current","role":"Server Manager","desc":"Managed community activities, moderation, and server organization to support a positive recording community."},
+{"name":"EldoriaSMP","members":"370+ members","status":"current","role":"Server Manager","desc":"Managing server operations, staff coordination, moderation, and community activities to keep the SMP organized and active."},
 {"name":"Team Reign","members":"400+ members","status":"current","role":"Discord & Team Manager","desc":"Led team operations, managed Discord systems, coordinated events, and supported team growth."},
 {"name":"Team OGs","members":"100+ members","status":"current","role":"Manager","desc":"Managed team activities, supported community engagement, and helped organize team operations."},
 {"name":"DracoreSMP","members":"300+ members","status":"current","role":"Senior Manager","desc":"Working as a Senior Manager, overseeing server operations, staff coordination, and community management."},
@@ -348,6 +390,12 @@ const projects = [
 {"name":"ZenithSMP","members":"900+ members","status":"current","role":"Server Manager","desc":"Managing Discord and Minecraft operations, staff systems, moderation, and day-to-day community management."},
 {"name":"NesterSMP","members":"500+ members","status":"current","role":"Discord & Minecraft Server Manager","desc":"Managing Minecraft and Discord operations, staff coordination, moderation, and the overall community experience."},
 {"name":"StrafeSMP","members":"800+ members","status":"current","role":"Discord & Minecraft Server Manager","desc":"Managing Minecraft and Discord operations, staff coordination, moderation, and the overall community experience."},
+{"name":"SpaceSMP","members":"1,100+ members","status":"current","role":"Discord & Minecraft Server Manager","desc":"Managing Minecraft and Discord operations, staff coordination, moderation, and the overall community experience."},
+{"name":"Valoria SMP","members":"1,100+ members","status":"current","role":"Discord Manager","desc":"Managing the Discord community, channels, roles, moderation, and support systems to keep the server organized and active."},
+{"name":"ScizorSMP","members":"1,100+ members","status":"current","role":"Discord Manager","desc":"Managing the Discord community, channels, roles, moderation, and support systems to keep the server organized and active."},
+{"name":"GlacierSMP","members":"700+ members","status":"current","role":"Discord Manager","desc":"Managing the Discord community, channels, roles, moderation, and support systems to keep the server organized and active."},
+{"name":"Vyron SMP","members":"500+ members","status":"current","role":"Discord Manager","desc":"Managing the Discord community, channels, roles, moderation, and support systems to keep the server organized and active."},
+{"name":"Surge SMP","members":"500+ members","status":"current","role":"Discord Manager","desc":"Managing the Discord community, channels, roles, moderation, and support systems to keep the server organized and active."},
 {"name":"LoveMC","members":"2,300+ members","status":"left","role":"Community Manager","desc":"Oversaw community management, coordinated staff, assisted with server events, and maintained an active and welcoming community."},
 {"name":"DesireMC","members":"1,000+ members","status":"left","role":"Discord Manager","desc":"Managed Discord channels, roles, ticket systems, and community moderation to keep the server organized."},
 {"name":"RearMc","members":"1,675+ members","status":"left","role":"Discord Manager & Discord Developer","desc":"Managed the Discord community and developed Discord systems, helping maintain and organize the server until leaving."},
@@ -521,6 +569,16 @@ onScroll();
     requestAnimationFrame(frame);
   }
   frame();
+})();
+
+/* ---------- mobile menu + back to top ---------- */
+(function(){
+  const b=$('burger'), m=$('mnav'), t=$('totop');
+  const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'};
+  b.addEventListener('click',()=>set(!m.classList.contains('open')));
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+  t.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  addEventListener('scroll',()=>t.classList.toggle('show',scrollY>900),{passive:true});
 })();
 
 /* ---------- copy discord ---------- */
